@@ -847,6 +847,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import OfferBuilder from "@/components/admin/OfferBuilder";
+import ProductManager from "@/components/admin/ProductManager";
 import { supabase } from "@/lib/supabase";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 
@@ -870,7 +871,7 @@ export default function AdminDashboard() {
   const [isLoading, setIsLoading] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<'form' | 'data' | 'offer'>('form');
+  const [activeTab, setActiveTab] = useState<'form' | 'data' | 'offer' | 'products'>('form');
 
   // Форма
   const [companyName, setCompanyName] = useState("");
@@ -1068,6 +1069,7 @@ export default function AdminDashboard() {
     { id: "form" as const, label: "Ввод данных", short: "Ввод", icon: "fa-pen-to-square", title: "Новая реализация", subtitle: "Запишите отгрузку: покупатель, позиции и оплата" },
     { id: "data" as const, label: "Финансы и база", short: "База", icon: "fa-chart-pie", title: "Финансы и база", subtitle: "Поступления, долги и все сделки" },
     { id: "offer" as const, label: "Конструктор КП", short: "КП", icon: "fa-file-word", title: "Коммерческое предложение", subtitle: "Соберите КП из товаров каталога и скачайте в Word" },
+    { id: "products" as const, label: "Товары", short: "Товары", icon: "fa-tags", title: "Товары на сайте", subtitle: "Цены, наличие, фото и новые товары" },
   ];
   const currentTab = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
@@ -1511,12 +1513,15 @@ export default function AdminDashboard() {
         <div hidden={activeTab !== 'offer'}>
           <OfferBuilder />
         </div>
+        <div hidden={activeTab !== 'products'}>
+          <ProductManager />
+        </div>
       </main>
 
       {/* Нижнее меню (телефон) */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 flex justify-around z-50 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         {TABS.map((tab) => (
-          <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex flex-col items-center gap-1 px-4 py-1.5 min-w-[84px] rounded-2xl transition-colors ${activeTab === tab.id ? 'text-school-blue bg-school-blue/10' : 'text-slate-400'}`}>
+          <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex flex-col items-center gap-1 px-2 py-1.5 min-w-[72px] rounded-2xl transition-colors ${activeTab === tab.id ? 'text-school-blue bg-school-blue/10' : 'text-slate-400'}`}>
             <i className={`fa-solid ${tab.icon} text-lg`} />
             <span className="text-[11px] font-semibold">{tab.short}</span>
           </button>

@@ -44,10 +44,24 @@ export default function OfferBuilder() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(api("/admin/offer/products"))
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((data: CatalogProduct[]) => setProducts(data))
-      .catch((e: Error) => setLoadError(`Не удалось загрузить каталог (${e.message}). Обновите страницу.`));
+    const load = () =>
+      fetch(api("/admin/offer/products"))
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then((data: CatalogProduct[]) => setProducts(data))
+        .catch((e: Error) => setLoadError(`Не удалось загрузить каталог (${e.message}). Обновите страницу.`));
+    load();
+
+    // цены поменяли на вкладке «Товары»: даём CDN Sanity пару секунд и перечитываем
+    let timer: ReturnType<typeof setTimeout>;
+    const onChanged = () => {
+      clearTimeout(timer);
+      timer = setTimeout(load, 3000);
+    };
+    window.addEventListener("catalog-changed", onChanged);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("catalog-changed", onChanged);
+    };
   }, []);
 
   const byId = new Map((products ?? []).map((p) => [p.id, p]));
