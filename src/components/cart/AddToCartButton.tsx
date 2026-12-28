@@ -26,7 +26,7 @@ export default function AddToCartButton({
         onClick={handleClick}
         title="Добавить в смету"
         aria-label="Добавить в смету"
-        className={`p-2.5 text-white rounded-xl text-xs shadow transition ${
+        className={`w-10 min-[360px]:w-11 min-h-11 shrink-0 text-white rounded-xl text-sm shadow transition ${
           done ? "bg-brand-500" : "bg-school-blue hover:bg-blue-800"
         }`}
       >
@@ -39,7 +39,7 @@ export default function AddToCartButton({
     <button
       type="button"
       onClick={handleClick}
-      className="bg-brand-500 hover:bg-brand-600 text-white font-bold px-6 py-3.5 rounded-xl shadow transition text-sm flex items-center justify-center gap-2"
+      className="bg-school-blue hover:bg-blue-800 text-white font-bold px-6 py-3.5 rounded-xl shadow transition text-sm flex items-center justify-center gap-2"
     >
       <i className={`fa-solid ${done ? "fa-check" : "fa-cart-plus"}`} />
       {done ? "Добавлено" : "Добавить в смету"}

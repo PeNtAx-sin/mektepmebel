@@ -29,14 +29,15 @@ export function GridToolbar({
   onSort: (sort: SortMode) => void;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <div className="flex items-center justify-between gap-3 mb-4 sm:mb-6">
       <p className="text-sm text-slate-500">
         {count} {plural(count, ["товар", "товара", "товаров"])}
       </p>
       <label className="flex items-center gap-2 text-xs text-slate-500">
-        Сортировка:
+        <span className="hidden sm:inline">Сортировка:</span>
         <select
           value={sort}
+          aria-label="Сортировка"
           onChange={(e) => onSort(e.target.value as SortMode)}
           className="bg-white border border-slate-200 text-base sm:text-xs rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:border-school-blue"
         >
@@ -49,11 +50,20 @@ export function GridToolbar({
   );
 }
 
-export function ProductCards({ products }: { products: Product[] }) {
+/** wide — страница без боковой колонки: на большом экране четыре товара в ряд */
+export function ProductCards({
+  products,
+  wide,
+  priority,
+}: {
+  products: Product[];
+  wide?: boolean;
+  priority?: boolean;
+}) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-      {products.map((p) => (
-        <ProductCard key={p.id} product={p} />
+    <div className={`grid grid-cols-2 gap-3 sm:gap-6 ${wide ? "md:grid-cols-3 xl:grid-cols-4" : "xl:grid-cols-3"}`}>
+      {products.map((p, i) => (
+        <ProductCard key={p.id} product={p} priority={priority && i < 4} />
       ))}
     </div>
   );
@@ -80,7 +90,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
   return (
     <div>
       <GridToolbar count={products.length} sort={sort} onSort={setSort} />
-      <ProductCards products={sorted} />
+      <ProductCards products={sorted} priority />
     </div>
   );
 }

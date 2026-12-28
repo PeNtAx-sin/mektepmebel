@@ -40,7 +40,7 @@ export default async function ArticlePage({ params }: Props) {
   const path = `/blog/${article.slug}`;
 
   return (
-    <div className="py-12">
+    <div className="py-5 sm:py-12">
       <article className="max-w-3xl mx-auto px-4 sm:px-8">
         <Breadcrumbs
           items={[

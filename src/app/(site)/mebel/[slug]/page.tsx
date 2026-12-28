@@ -45,7 +45,7 @@ export default async function LandingPageRoute({ params }: Props) {
   const priceFrom = priceFromLabel(products);
 
   return (
-    <div className="py-12">
+    <div className="py-5 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <Breadcrumbs
           items={[

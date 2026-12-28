@@ -32,7 +32,7 @@ export default async function SearchPage({ searchParams }: Props) {
   });
 
   return (
-    <div className="py-12">
+    <div className="py-5 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <Breadcrumbs
           items={[

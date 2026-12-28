@@ -20,6 +20,7 @@ import { productDefaults } from "@/lib/product-specs";
 import { imageObject, ORGANIZATION_ID } from "@/lib/schema";
 import { fitTitle, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { productWhatsappHref } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
@@ -106,9 +107,6 @@ export default async function ProductPage({ params }: Props) {
     { name: product.title, href: path },
   ];
 
-  const waText = `Здравствуйте! Интересует: ${product.title}\n${url}`;
-  const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}`;
-
   const defaults = productDefaults(product);
   const mm = (value: number) => ({ "@type": "QuantitativeValue", value, unitCode: "MMT" });
 
@@ -153,11 +151,11 @@ export default async function ProductPage({ params }: Props) {
   };
 
   return (
-    <div className="py-12">
+    <div className="py-5 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <Breadcrumbs items={crumbs} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 bg-white p-4 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
           <ProductGallery images={images} alt={product.imageAlt} />
 
           <div className="space-y-6">
@@ -215,10 +213,10 @@ export default async function ProductPage({ params }: Props) {
                 }}
               />
               <a
-                href={waHref}
+                href={productWhatsappHref(product)}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="bg-school-blue hover:bg-blue-800 text-white font-bold px-6 py-3.5 rounded-xl shadow transition text-sm flex items-center justify-center gap-2"
+                className="bg-brand-700 hover:bg-brand-800 text-white font-bold px-6 py-3.5 rounded-xl shadow transition text-sm flex items-center justify-center gap-2"
               >
                 <i className="fa-brands fa-whatsapp text-lg" /> Написать в WhatsApp
               </a>
@@ -283,7 +281,7 @@ export default async function ProductPage({ params }: Props) {
         {related.length > 0 && (
           <section className="mt-12">
             <h2 className="text-2xl font-black text-slate-900 mb-6">Похожие товары</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

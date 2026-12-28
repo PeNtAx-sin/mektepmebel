@@ -85,12 +85,6 @@ export async function getAllCategories(): Promise<Category[]> {
   return rows.map((c) => ({ ...c, image: imageUrl(c.image) }));
 }
 
-/** Основные категории (для главной) */
-export async function getCategories(): Promise<Category[]> {
-  const all = await getAllCategories();
-  return all.filter((c) => !c.parentSlug);
-}
-
 /** Меню каталога для шапки и подвала: основные категории с подкатегориями */
 export async function getCatalogMenu(): Promise<MenuItem[]> {
   const all = await getAllCategories();
@@ -281,23 +275,6 @@ export async function getRelatedProducts(
     { categorySlug, excludeSlug },
   );
   return rows.map(mapProduct);
-}
-
-/** Товар для большой карточки на главной: отмеченный «featured», иначе первый */
-export async function getFeaturedProduct(): Promise<Product | null> {
-  const row = await fetchGroq<RawProduct | null>(
-    `*[_type == "product" && defined(slug.current) && featured == true] ${PRODUCT_ORDER} ${PRODUCT_PROJECTION}[defined(categorySlug)][0]`,
-  );
-  if (row) return mapProduct(row);
-  const all = await getProducts();
-  return all[0] ?? null;
-}
-
-/** Сколько товаров в каталоге: те же условия, что в getProducts() */
-export async function getProductsCount(): Promise<number> {
-  return fetchGroq<number>(
-    `count(${PRODUCT_BASE} ${PRODUCT_PROJECTION}[defined(categorySlug)])`,
-  );
 }
 
 /** Пары «категория + товар» для генерации страниц и sitemap */
